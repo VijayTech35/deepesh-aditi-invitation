@@ -1,0 +1,4 @@
+﻿# keep mp3 in repo for Vercel deployment
+*.log
+.DS_Store
+Thumbs.db

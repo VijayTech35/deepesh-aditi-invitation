@@ -33,15 +33,10 @@ img{display:block;max-width:100%} a{color:inherit;text-decoration:none} button{f
 #petalCanvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:30}
 
 /* music */
-.music-btn{position:fixed;top:16px;right:16px;width:52px;height:52px;border-radius:50%;background:#fffaf4;border:1.5px solid var(--gold);box-shadow:0 6px 18px rgba(60,35,20,.15);z-index:120;display:flex;align-items:center;justify-content:center}
-.music-btn svg{width:24px;height:24px;stroke:var(--gold);fill:none;stroke-width:1.8}
-.music-btn .bars{position:absolute;bottom:7px;left:50%;transform:translateX(-50%);display:flex;gap:2px;height:10px;align-items:flex-end;opacity:0}
-.music-btn.playing .bars{opacity:1}
-.music-btn .bars span{width:2px;height:3px;background:var(--gold);border-radius:2px;animation:eq .9s ease-in-out infinite;animation-play-state:paused}
-.music-btn.playing .bars span{animation-play-state:running}
-.music-btn .bars span:nth-child(2){animation-delay:.15s}.music-btn .bars span:nth-child(3){animation-delay:.3s}.music-btn .bars span:nth-child(4){animation-delay:.45s}
-@keyframes eq{0%,100%{height:3px}50%{height:10px}}
-.music-btn .slash{opacity:1;transition:opacity .2s}.music-btn.playing .slash{opacity:0}
+/* music auto-plays on open */
+.sound-note{position:fixed;left:50%;bottom:18px;transform:translateX(-50%) translateY(16px);background:rgba(43,28,22,.86);color:#fff6e8;padding:12px 18px;border-radius:999px;font-size:11px;letter-spacing:.08em;z-index:140;box-shadow:0 10px 24px rgba(0,0,0,.2);opacity:0;pointer-events:none;transition:opacity .35s ease, transform .35s ease;max-width:min(92vw,420px);text-align:center}
+.sound-note.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
 
 /* envelope screen */
 #envelope-screen{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:34px 20px 28px;position:relative;overflow:hidden;
@@ -92,6 +87,21 @@ img{display:block;max-width:100%} a{color:inherit;text-decoration:none} button{f
 .open-btn:active{transform:translateY(0)}
 .open-btn svg{width:16px;height:16px}
 
+.guest-name{margin:0 0 8px;font-family:'Cormorant Garamond',serif;font-size:20px;color:#7a5a4d;font-style:italic;min-height:1.2em}
+.guest-name:empty{display:none}
+.guest-name-welcome{margin:0 0 10px;text-align:center;font-family:'Cormorant Garamond',serif;font-size:22px;color:#7a4a42;font-style:italic;min-height:1.2em}
+.guest-name-welcome:empty{display:none}
+.hero-badge{display:inline-flex;margin:16px auto 0;padding:10px 16px;border:1px solid rgba(240,220,168,.35);border-radius:999px;background:rgba(255,248,235,.08);color:#f3e6c8;font-size:10px;letter-spacing:.18em;text-transform:uppercase;font-weight:600;backdrop-filter:blur(2px)}
+
+/* premium reveal */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .8s ease, transform .8s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.divider-motif{display:flex;align-items:center;justify-content:center;gap:10px;margin:16px auto 0;color:#c89b63}
+.divider-motif::before,.divider-motif::after{content:'';height:1px;width:72px;background:linear-gradient(90deg,transparent,rgba(184,137,47,.65))}
+.divider-motif::after{background:linear-gradient(90deg,rgba(184,137,47,.65),transparent)}
+.divider-motif span{font-size:14px;line-height:1}
+
+
 /* premium details */
 .grain{position:fixed;inset:0;pointer-events:none;z-index:3;opacity:.05;background-image:radial-gradient(rgba(80,50,30,.7) .6px, transparent .6px);background-size:8px 8px;mix-blend-mode:multiply}
 .hero::before{content:'';position:absolute;inset:18px;border:1px solid rgba(240,220,168,.28);z-index:2;pointer-events:none}
@@ -105,6 +115,18 @@ img{display:block;max-width:100%} a{color:inherit;text-decoration:none} button{f
 .section-ornament{width:min(320px,70vw);height:18px;margin:0 auto 10px;display:block;opacity:.8}
 .premium-band{margin-top:28px;display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
 .premium-pill{padding:10px 16px;border:1px solid rgba(184,137,47,.28);border-radius:999px;background:rgba(255,251,245,.72);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#7a644f;font-weight:600}
+
+.muhurat-wrap{margin:28px auto 0;max-width:860px}
+.muhurat-card{padding:22px 18px;border:1px solid rgba(184,137,47,.25);border-radius:20px;background:linear-gradient(180deg, rgba(255,251,245,.88), rgba(246,238,227,.88));box-shadow:0 10px 24px rgba(70,40,20,.05);position:relative}
+.muhurat-card::before{content:'';position:absolute;inset:8px;border:1px solid rgba(184,137,47,.16);border-radius:14px;pointer-events:none}
+.muhurat-kicker{font-family:'Cinzel',serif;font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);font-weight:600;margin:0 0 8px}
+.muhurat-title{font-family:'Great Vibes',cursive;font-size:44px;color:#8a3a3a;margin:0;line-height:1}
+.muhurat-row{display:grid;grid-template-columns:1fr;gap:14px;margin-top:18px}
+@media(min-width:760px){.muhurat-row{grid-template-columns:repeat(3,1fr)}}
+.muhurat-item{padding:14px 10px;border-radius:14px;background:rgba(255,255,255,.45);border:1px solid rgba(184,137,47,.12)}
+.m-label{display:block;font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:#8a7768;font-weight:700;margin-bottom:8px}
+.m-value{display:block;font-family:'Cormorant Garamond',serif;font-size:28px;color:#6f3a33;line-height:1.1}
+
 .event-card{position:relative}
 .event-card::before{content:'';position:absolute;inset:10px;border:1px solid rgba(240,220,168,0);border-radius:14px;z-index:3;pointer-events:none;transition:border-color .35s ease}
 .event-card:hover::before{border-color:rgba(240,220,168,.55)}
@@ -209,20 +231,17 @@ section{position:relative}
 <div class="grain" aria-hidden="true"></div>
 <canvas id="petalCanvas"></canvas>
 
-<!-- Music -->
-<button class="music-btn" id="musicBtn" aria-label="Play music" aria-pressed="false">
-  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l10-2v13"/><circle cx="7" cy="18" r="2" fill="currentColor" stroke="none"/><circle cx="17" cy="16" r="2" fill="currentColor" stroke="none"/></svg>
-  <span class="slash" style="position:absolute;width:2px;height:28px;background:#b8892f;transform:rotate(35deg);border-radius:2px;"></span>
-  <span class="bars" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
-</button>
-<audio id="bgMusic" preload="auto" loop playsinline>
+<!-- Music (autoplay on open) -->
+<audio id="bgMusic" preload="auto" loop playsinline autoplay>
   <source src="assets/music.mp3" type="audio/mpeg">
 </audio>
+<div class="sound-note" id="soundNote" aria-live="polite">Tap once anywhere to begin the music</div>
 
 <!-- ============ ENVELOPE / OPENING ============ -->
 <section id="envelope-screen">
   <div class="env-top">
     <p class="env-sub">|| Shree Ganeshaya Namah ||</p>
+    <p class="guest-name" id="guestNameTop" aria-live="polite"></p>
     <h1 class="env-couple">Deepesh <span class="amp">&amp;</span> Aditi</h1>
     <p class="env-tag">Two souls, one journey, forever together</p>
   </div>
@@ -273,6 +292,7 @@ section{position:relative}
       <div class="crest-line" style="margin-top:14px;margin-bottom:0;"><span></span><i></i><span></span></div>
       <p class="hero-date">25 JANUARY 2027</p>
       <p class="hero-venue">Dichang Resort, Sonapur, Assam</p>
+      <div class="hero-badge">A Royal Indian Wedding Celebration</div>
       <div class="premium-band">
         <span class="premium-pill">Shubh Vivah</span>
         <span class="premium-pill">Sonapur, Assam</span>
@@ -306,6 +326,7 @@ section{position:relative}
         <div class="flourish"><span></span><i></i><span></span></div>
       </div>
 
+      <p class="guest-name-welcome" id="guestNameWelcome"></p>
       <p class="welcome-note">With folded hands and joyful hearts, we request the honour of your gracious presence and blessings as we celebrate the sacred union of</p>
 
       <div class="welcome-names">
@@ -366,6 +387,27 @@ section{position:relative}
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>
         <span>Add to Calendar</span>
       </a>
+
+      <div class="muhurat-wrap">
+        <div class="muhurat-card">
+          <p class="muhurat-kicker">Special Moment</p>
+          <h3 class="muhurat-title">Shubh Muhurat</h3>
+          <div class="muhurat-row">
+            <div class="muhurat-item">
+              <span class="m-label">Nikasi</span>
+              <span class="m-value">6:00 PM</span>
+            </div>
+            <div class="muhurat-item">
+              <span class="m-label">Varmala &amp; Pheras</span>
+              <span class="m-value">25 Jan 2027</span>
+            </div>
+            <div class="muhurat-item">
+              <span class="m-label">Venue</span>
+              <span class="m-value">Dichang Resort</span>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -568,84 +610,73 @@ section{position:relative}
     const tapGuide = $('#tapGuide');
     const openHint = $('#openHint');
     const music = $('#bgMusic');
-    const musicBtn = $('#musicBtn');
+    const soundNote = $('#soundNote');
     let opened = false;
-    let musicPlaying = false;
-    let musicPrimed = false;
+    let musicStarted = false;
 
-    // Prime audio on first gesture so playback starts instantly
-    function primeMusic(){
-      if (musicPrimed) return;
-      musicPrimed = true;
+    function showSoundNote(msg){
+      if (!soundNote) return;
+      soundNote.textContent = msg;
+      soundNote.classList.add('show');
+      clearTimeout(showSoundNote._t);
+      showSoundNote._t = setTimeout(() => soundNote.classList.remove('show'), 2400);
+    }
+    function hideSoundNote(){ if (soundNote) soundNote.classList.remove('show'); }
+
+    function startMusic(){
+      if (!music || musicStarted) return;
       try {
         music.muted = false;
-        music.load();
-      } catch(e) {}
-    }
-    document.addEventListener('pointerdown', primeMusic, {once:true, passive:true});
-    document.addEventListener('touchstart', primeMusic, {once:true, passive:true});
-
-    function setMusicUI(playing){
-      musicBtn.classList.toggle('playing', playing);
-      musicBtn.setAttribute('aria-pressed', playing ? 'true' : 'false');
-      musicBtn.setAttribute('aria-label', playing ? 'Pause music' : 'Play music');
-    }
-    function fadeAudio(audio, target, ms){
-      const start = audio.volume;
-      const t0 = performance.now();
-      function step(t){
-        const p = Math.min(1, (t - t0) / ms);
-        audio.volume = Math.max(0, Math.min(1, start + (target - start) * p));
-        if (p < 1) requestAnimationFrame(step);
-      }
-      requestAnimationFrame(step);
-    }
-    function playMusicNow(){
-      // Must be called directly from a user gesture for mobile reliability
-      try {
-        primeMusic();
-        music.muted = false;
-        music.volume = 0.01;
+        music.volume = 0.60;
         const p = music.play();
-        musicPlaying = true;
-        setMusicUI(true);
-        // quick fade (feels instant, avoids pop)
-        fadeAudio(music, 0.60, 350);
+        const onPlaying = () => {
+          musicStarted = true;
+          hideSoundNote();
+          music.removeEventListener('playing', onPlaying);
+        };
+        music.addEventListener('playing', onPlaying);
         if (p && typeof p.then === 'function') {
-          p.catch((e) => {
-            console.warn('Music play failed:', e);
-            musicPlaying = false;
-            setMusicUI(false);
+          p.then(() => { musicStarted = true; hideSoundNote(); }).catch(() => {
+            // Autoplay blocked; will retry on first user interaction
+            showSoundNote('Tap once to start the music');
           });
         }
       } catch(e) {
-        console.warn('Music play failed:', e);
-        musicPlaying = false;
-        setMusicUI(false);
+        showSoundNote('Tap once to start the music');
       }
     }
 
-    musicBtn.addEventListener('click', async (e) => {
-      e.stopPropagation();
-      try{
-        if (music.paused) {
-          primeMusic();
-          music.muted = false;
-          if (music.volume < 0.05) music.volume = 0.6;
-          await music.play();
-          musicPlaying = true; setMusicUI(true);
-        } else {
-          music.pause();
-          musicPlaying = false; setMusicUI(false);
-        }
-      }catch(e){ console.warn(e); musicPlaying=false; setMusicUI(false); }
+    // Try autoplay immediately (best effort)
+    function tryAutoplay(){
+      startMusic();
+      // some browsers need a tiny delayed retry
+      setTimeout(startMusic, 300);
+      setTimeout(startMusic, 1200);
+    }
+    document.addEventListener('DOMContentLoaded', tryAutoplay);
+    window.addEventListener('load', tryAutoplay);
+    // Fallback: first interaction starts music instantly (browser policy)
+    ['pointerdown','touchstart','click','keydown'].forEach(evt => {
+      document.addEventListener(evt, startMusic, {passive:true});
     });
+
+    // Personalized guest name from URL (?to=Name or ?guest=Name)
+    (function(){
+      const params = new URLSearchParams(location.search);
+      const raw = params.get('to') || params.get('guest') || params.get('name') || '';
+      const name = raw.trim().replace(/[<>]/g,'').slice(0,60);
+      if (!name) return;
+      const top = document.getElementById('guestNameTop');
+      const wel = document.getElementById('guestNameWelcome');
+      if (top) top.textContent = 'Dear ' + name + ',';
+      if (wel) wel.textContent = 'Dear ' + name + ',';
+    })();
 
     function openInvite(){
       if (opened) return;
       opened = true;
-      // start music immediately (same user gesture)
-      playMusicNow();
+      // start music immediately on this user gesture (autoplay fallback)
+      startMusic();
       envelope.classList.add('open');
       tapGuide.style.display = 'none';
       openHint.textContent = 'Welcome';
